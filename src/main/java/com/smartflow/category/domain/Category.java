@@ -32,6 +32,11 @@ public class Category {
     @Column(nullable = false)
     private Instant updatedAt;
 
+    public Category(String name, User user) {
+        this.name = name;
+        this.user = user;
+    }
+
     @PrePersist
     protected void onCreate() {
         Instant now = Instant.now();
